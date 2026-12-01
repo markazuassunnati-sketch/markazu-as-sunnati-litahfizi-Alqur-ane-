@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.markazuassunnati_sketch.twa",
+        "sha256_cert_fingerprints": ["7E:54:A0:69:BE:0F:7E:9D:8C:9C:1A:FE:B3:E6:DA:DE:4D:CD:09:8D:32:D2:88:35:13:02:9D:49:68:FF:C5:54"]
+      }
+    }]
