@@ -1,77 +1,227 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;">
-<title>MARKAZU-AS-SUNNATI - Sécurisé</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Markazu-As-Sunnati</title>
+<meta name="description" content="Centre de mémorisation du Saint Coran - Maradi, Ali dan Tsoho, Niger">
+<meta name="theme-color" content="#0d3d26">
+<script>
+(function(){
+try {
+function icone(t){
+var c = document.createElement('canvas');
+c.width = t; c.height = t;
+var x = c.getContext('2d');
+var g = x.createLinearGradient(0, 0, 0, t);
+g.addColorStop(0, '#0d3d26');
+g.addColorStop(1, '#1a7a45');
+x.fillStyle = g;
+x.fillRect(0, 0, t, t);
+x.strokeStyle = '#d4af37';
+x.lineWidth = t * 0.018;
+x.beginPath();
+x.arc(t / 2, t / 2, t * 0.36, 0, Math.PI * 2);
+x.stroke();
+x.fillStyle = '#f9e27a';
+x.font = 'bold ' + Math.round(t * 0.42) + 'px "Noto Naskh Arabic","Segoe UI",Arial,sans-serif';
+x.textAlign = 'center';
+x.textBaseline = 'middle';
+x.fillText('م', t / 2, t / 2);
+return c.toDataURL('image/png');
+}
+function lien(rel, href, tailles){
+var l = document.createElement('link');
+l.rel = rel;
+l.href = href;
+if (tailles) { l.sizes = tailles; }
+document.head.appendChild(l);
+}
+var i192 = icone(192);
+var i512 = icone(512);
+lien('icon', i192, '192x192');
+lien('apple-touch-icon', i192);
+var base = new URL('./', location.href).href;
+var manifeste = {
+name: 'MARKAZU-AS-SUNNATI',
+short_name: 'Markazu',
+description: 'Centre de mémorisation du Saint Coran - Maradi, Ali dan Tsoho',
+lang: 'fr',
+start_url: base,
+scope: base,
+display: 'standalone',
+orientation: 'portrait',
+background_color: '#0d3d26',
+theme_color: '#0d3d26',
+icons: [
+{ src: i192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+{ src: i512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+ ]
+};
+var blob = new Blob([JSON.stringify(manifeste)], { type: 'application/manifest+json' });
+lien('manifest', URL.createObjectURL(blob));
+} catch (e) {}
+})();
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Markazu">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>[hidden]{display:none!important}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{
+--green-900:#0d3d26;--green-800:#143d2b;--gold:#f9e27a;--gold-deep:#d4af37;--cream-hi:#fcf0b0;
+--hero-top:#0e3d26;--hero-bottom:#071a11;--hero-title:#fcf0b0;--hero-sub:#b9ae8a;--hero-small:#e8d9a0;
+--price-bg-a:#0f2e1f;--price-bg-b:#143d2b;--price-fg:#f9e27a;--price-line:rgba(249,226,122,.2);--price-border:#2a5a3a;
+--bg:#f6f3ea;--fg:#111111;--surface:#ffffff;--surface-2:#fbf9f0;
+--border:#efe3b6;--border-2:#e9dca8;--head:#0d3d26;--muted:#6b6250;--stat-l:#7a705a;
+--row-line:#f0e0b0;--hr-line:#e6d5a0;--nav-bg:rgba(255,255,255,.94);--nav-border:#e9dfb8;
+--input-bg:#fffef8;--input-border:#dfd0a0;--chip-bg:#f0e6b8;--chip-fg:#0d3d26;
+--prog-a:#ffffff;--prog-b:#fdf7d9;--lvl-bg:#0d3d26;--ck-bg:#0d3d26;
+--cta-bg:#0d3d26;--btn-a:#143d2b;--btn-b:#0d3d26;--shadow:rgba(0,0,0,.07);--shadow-strong:rgba(0,0,0,.14);
+--err:#b91c1c;--focus:#0d3d26;--ok-bg:#eef6ee;--ok-border:#1a7a45;
+--font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){
+--bg:#0e1511;--fg:#ece8d8;--surface:#16201a;--surface-2:#1b271f;
+--border:#2b3a2f;--border-2:#34453a;--head:#f0e3a0;--muted:#b3ab92;--stat-l:#a69e86;
+--row-line:#2b392f;--hr-line:#40503f;--nav-bg:rgba(14,21,17,.94);--nav-border:#2b3a2f;
+--input-bg:#111a14;--input-border:#3a4b3d;--chip-bg:#26352b;--chip-fg:#f0e3a0;
+--prog-a:#18231c;--prog-b:#222d20;--lvl-bg:#17603a;--ck-bg:#17603a;
+--cta-bg:#1a7a45;--btn-a:#1e7a47;--btn-b:#17613a;--shadow:rgba(0,0,0,.4);--shadow-strong:rgba(0,0,0,.5);
+--err:#f87171;--focus:#f9e27a;--ok-bg:#16281d;--ok-border:#2f9a5d;
+color-scheme:dark;
+}
+}
+:root[data-theme="dark"]{
+--bg:#0e1511;--fg:#ece8d8;--surface:#16201a;--surface-2:#1b271f;
+--border:#2b3a2f;--border-2:#34453a;--head:#f0e3a0;--muted:#b3ab92;--stat-l:#a69e86;
+--row-line:#2b392f;--hr-line:#40503f;--nav-bg:rgba(14,21,17,.94);--nav-border:#2b3a2f;
+--input-bg:#111a14;--input-border:#3a4b3d;--chip-bg:#26352b;--chip-fg:#f0e3a0;
+--prog-a:#18231c;--prog-b:#222d20;--lvl-bg:#17603a;--ck-bg:#17603a;
+--cta-bg:#1a7a45;--btn-a:#1e7a47;--btn-b:#17613a;--shadow:rgba(0,0,0,.4);--shadow-strong:rgba(0,0,0,.5);
+--err:#f87171;--focus:#f9e27a;--ok-bg:#16281d;--ok-border:#2f9a5d;
+color-scheme:dark;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:#f6f3ea;color:#111;line-height:1.5}
-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #e9dfb8;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;color:#0d3d26;display:flex;align-items:center;gap:8px}
-.brand i{width:34px;height:34px;background:linear-gradient(135deg,#0d3d26,#1a7a45);border-radius:10px;display:grid;place-items:center;color:#f9e27a;font-style:normal;font-size:18px}
-.links a{font-size:12px;font-weight:700;color:#0d3d26;margin-left:12px;text-decoration:none}
-.links a.cta{background:#0d3d26;color:#fff;padding:8px 16px;border-radius:22px}
-.hero{background:radial-gradient(1000px 500px at 50% -10%,rgba(249,226,122,.5),transparent 65%),linear-gradient(180deg,#0e3d26,#071a11);color:#fff;text-align:center;padding:58px 16px 40px}
-.hero h1{font-size:34px;line-height:.95;color:#fcf0b0;font-weight:800}
-.hero h1 small{display:block;font-size:18px;letter-spacing:3px;color:#e8d9a0;margin-top:8px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:var(--font);font-size:14px;background:var(--bg);color:var(--fg);line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:150;background:var(--nav-bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--nav-border);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+.brand{font-weight:800;color:var(--head);display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.brand i{width:34px;height:34px;background:linear-gradient(135deg,#0d3d26,#1a7a45);border-radius:10px;display:grid;place-items:center;color:var(--gold);font-style:normal;font-size:18px;flex-shrink:0}
+.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.links a{font-size:12px;font-weight:700;color:var(--head);text-decoration:none}
+.links a.cta{background:var(--cta-bg);color:#fff;padding:8px 14px;border-radius:22px}
+.hero{background:radial-gradient(1000px 500px at 50% -10%,rgba(249,226,122,.5),transparent 65%),linear-gradient(180deg,var(--hero-top),var(--hero-bottom));color:#fff;text-align:center;padding-block:58px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero h1{font-size:32px;line-height:1.05;color:var(--hero-title);font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
+.hero h1 small{display:block;font-size:16px;letter-spacing:3px;color:var(--hero-small);margin-top:8px}
 .motto{display:flex;align-items:center;gap:12px;justify-content:center;max-width:480px;margin:20px auto 8px}
-.motto .l{flex:1;height:1px;background:linear-gradient(90deg,transparent,#d4af37)}
-.motto b{font-size:11px;letter-spacing:3.5px;color:#f9e27a}
-.sub{color:#b9ae8a;font-size:12.5px}
+.motto .l{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-deep))}
+.motto .l:last-child{background:linear-gradient(270deg,transparent,var(--gold-deep))}
+.motto b{font-size:11px;letter-spacing:3.5px;color:var(--gold)}
+.sub{color:var(--hero-sub);font-size:12.5px}
 .badges{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .badge{padding:10px 18px;border-radius:30px;font-size:11px;font-weight:800}
 .badge.gold{background:linear-gradient(180deg,#f9e27a,#d4af37);color:#1a1200}
 .badge.blue{background:linear-gradient(180deg,#2b6fd6,#1747a0);color:#fff}
-.wrap{max-width:580px;margin:0 auto;padding:0 14px 60px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:-24px 0 20px;position:relative;z-index:2}
-.stat{background:#fff;border:1px solid #efe3b6;border-radius:18px;padding:16px 8px;text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.14)}
-.stat .n{font-size:20px;font-weight:800;color:#0d3d26;display:block}
-.stat .l{font-size:9px;font-weight:800;color:#7a705a;letter-spacing:.6px;margin-top:3px;display:block}
-.card{background:#fff;border:1px solid #efe3b6;border-radius:24px;padding:22px 16px;margin:18px 0;box-shadow:0 16px 40px rgba(0,0,0,.07)}
-.card h2{font-size:19px;text-align:center;color:#0d3d26}
-.card h3{font-size:15px;color:#0d3d26;margin-top:16px;margin-bottom:6px}
-.hr{height:1px;background:linear-gradient(90deg,transparent,#e6d5a0,transparent);margin:14px 0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.prog{background:linear-gradient(180deg,#fff,#fdf7d9);border:1.5px solid #e9dca8;border-radius:16px;padding:14px 10px;text-align:center;position:relative}
+.wrap{max-width:612px;margin:0 auto;padding-bottom:60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-24px 0 20px;position:relative;z-index:2}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px 6px;text-align:center;box-shadow:0 14px 32px var(--shadow-strong)}
+.stat .n{font-size:20px;font-weight:800;color:var(--head);display:block;font-variant-numeric:tabular-nums}
+.stat .l{font-size:9px;font-weight:800;color:var(--stat-l);letter-spacing:.6px;margin-top:3px;display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:22px 16px;margin:18px 0;box-shadow:0 16px 40px var(--shadow)}
+.card h2{font-size:19px;text-align:center;color:var(--head);text-wrap:balance}
+.card h3{font-size:15px;color:var(--head);margin-top:16px;margin-bottom:6px}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--hr-line),transparent);margin:14px 0}
+.hr.gold{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.prog{background:linear-gradient(180deg,var(--prog-a),var(--prog-b));border:1.5px solid var(--border-2);border-radius:16px;padding:14px 10px;text-align:center;position:relative;overflow:hidden;min-width:0}
 .prog:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#b8931f,#f9e27a)}
-.prog b{font-size:12.5px;color:#0d3d26;display:block;margin-top:4px}
-.prog small{font-size:10.5px;color:#6b6250;display:block;margin-top:2px;line-height:1.3}
-.prog .lvl{font-size:9px;background:#0d3d26;color:#f9e27a;padding:3px 8px;border-radius:10px;display:inline-block;margin-top:6px}
-.why{border:1px solid #e9dca8;background:#fbf9f0;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start}
-.why .ck{width:26px;height:26px;border-radius:50%;background:#0d3d26;color:#f9e27a;display:grid;place-items:center;flex-shrink:0;font-size:13px}
-.why b{font-size:12px;color:#0d3d26}
-.why span{font-size:11px;color:#6b6250}
+.prog b{font-size:12.5px;color:var(--head);display:block;margin-top:4px}
+.prog small{font-size:10.5px;color:var(--muted);display:block;margin-top:2px;line-height:1.3}
+.prog .lvl{font-size:9px;background:var(--lvl-bg);color:var(--gold);padding:3px 8px;border-radius:10px;display:inline-block;margin-top:6px}
+.why{border:1px solid var(--border-2);background:var(--surface-2);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.why > div:last-child{min-width:0}
+.why .ck{width:26px;height:26px;border-radius:50%;background:var(--ck-bg);color:var(--gold);display:grid;place-items:center;flex-shrink:0;font-size:13px}
+.why b{font-size:12px;color:var(--head)}
+.why span{font-size:11px;color:var(--muted)}
 .table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
-.table td{padding:9px 8px;border-bottom:1px solid #f0e0b0}
-.table .k{font-weight:700;color:#0d3d26;width:38%}
-.price{background:linear-gradient(145deg,#0f2e1f,#143d2b);color:#f9e27a;border-radius:18px;padding:16px;border:1px solid #2a5a3a;margin-top:14px}
-.faq{border-bottom:1px solid #f0e0b0;padding:12px 0}
-.faq b{font-size:12.5px;color:#0d3d26;display:block}
-.faq small{font-size:11px;color:#6b6250}
-label{font-size:11px;font-weight:800;color:#0d3d26;margin-top:12px;display:block}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.8px solid #dfd0a0;background:#fffef8;font-size:13px;margin-top:5px;outline:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{width:100%;background:linear-gradient(180deg,#143d2b,#0d3d26);color:#fff;padding:16px;border:none;border-radius:14px;font-weight:800;font-size:14px;margin-top:16px;box-shadow:0 12px 24px rgba(13,61,38,.25);cursor:pointer}
-.btn:disabled{opacity:0.6}
-.chip{display:inline-block;background:#f0e6b8;color:#0d3d26;padding:5px 10px;border-radius:20px;font-size:10px;font-weight:700;margin:3px}
-.wa{position:fixed;bottom:18px;right:18px;width:60px;height:60px;background:#25D366;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:200;font-size:28px;text-decoration:none}
-footer{text-align:center;padding:24px 14px;font-size:11px;color:#8a806a;background:#fff;border-top:1px solid #efe3b6;line-height:1.6}
-.parents-box{background:linear-gradient(135deg,#0d3d26 0%, #143d2b 100%);border-radius:24px;padding:24px 16px;color:#fff;border:2px solid #d4af37;margin:18px 0;box-shadow:0 16px 40px rgba(0,0,0,.15)}
-.parents-box h2{color:#f9e27a!important}
-.parents-alert{background:rgba(249,226,122,.12);border-left:4px solid #f9e27a;padding:14px;border-radius:10px;margin:14px 0;font-size:12.5px;line-height:1.6;color:#fcf0b0}
-.honeypot{position:absolute;left:-5000px;opacity:0;height:0;width:0}
+.table td{padding:9px 8px;border-bottom:1px solid var(--row-line);vertical-align:top}
+.table .k{font-weight:700;color:var(--head);width:38%}
+.table a{color:var(--head);font-weight:700;text-decoration:none}
+.price{background:linear-gradient(145deg,var(--price-bg-a),var(--price-bg-b));color:var(--price-fg);border-radius:18px;padding:16px;border:1px solid var(--price-border);margin-top:14px}
+.price .table td,.price .table .k{color:var(--price-fg);border-bottom-color:var(--price-line)}
+.faq{border-bottom:1px solid var(--row-line);padding:12px 0}
+.faq:last-child{border-bottom:none}
+.faq b{font-size:12.5px;color:var(--head);display:block}
+.faq small{font-size:11px;color:var(--muted)}
+label{font-size:11px;font-weight:800;color:var(--head);margin-top:12px;display:block}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1.8px solid var(--input-border);background:var(--input-bg);color:var(--fg);font-size:13px;margin-top:5px;font-family:inherit}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+input:focus,select:focus,textarea:focus{border-color:var(--focus)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{width:100%;background:linear-gradient(180deg,var(--btn-a),var(--btn-b));color:#fff;padding:16px;border:none;border-radius:14px;font-weight:800;font-size:14px;margin-top:16px;box-shadow:0 12px 24px rgba(13,61,38,.25);cursor:pointer;transition:transform .15s;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.wa-btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(180deg,#2bd46e,#1da851);color:#04210f}
+.btn.ghost{background:transparent;color:var(--head);border:1.8px solid var(--input-border);box-shadow:none;margin-top:10px;padding:12px}
+.chip{display:inline-block;background:var(--chip-bg);color:var(--chip-fg);padding:5px 10px;border-radius:20px;font-size:10px;font-weight:700;margin:3px}
+#msgSecurite{font-size:12px;color:var(--err);text-align:center;margin-top:10px;font-weight:700;min-height:1em}
+.result{margin-top:18px;border:1.8px solid var(--ok-border);background:var(--ok-bg);border-radius:16px;padding:16px}
+.result h3{margin-top:0;font-size:15px;color:var(--head)}
+.result p{font-size:12px;color:var(--muted);margin-top:4px}
+.result textarea{font-size:12px;margin-top:12px;resize:vertical}
+#copieEtat{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;min-height:1em}
+.wa{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:calc(18px + env(safe-area-inset-right,0px));width:60px;height:60px;background:#25D366;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28);z-index:200;font-size:28px;text-decoration:none}
+footer{text-align:center;padding-block:24px;font-size:11px;color:var(--muted);background:var(--surface);border-top:1px solid var(--border);line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.parents-box{background:linear-gradient(135deg,var(--green-900) 0%,var(--green-800) 100%);border-radius:24px;padding:24px 16px;color:#fff;border:2px solid var(--gold-deep);margin:18px 0;box-shadow:0 16px 40px var(--shadow-strong)}
+.parents-box h2{color:var(--gold);text-align:center;font-size:18px;text-wrap:balance}
+.parents-alert{background:rgba(249,226,122,.12);border-left:4px solid var(--gold);padding:14px;border-radius:10px;margin:14px 0;font-size:12.5px;line-height:1.6;color:var(--cream-hi)}
+.reward{background:var(--gold);color:var(--green-900);border-radius:14px;padding:14px;margin-top:14px;text-align:center}
+.reward span{font-size:11.5px}
+.honeypot{position:absolute;left:-5000px;opacity:0;height:0;width:0;pointer-events:none}
+.install{background:linear-gradient(145deg,var(--price-bg-a),var(--price-bg-b));color:var(--price-fg);border:1.5px solid var(--gold-deep);border-radius:22px;padding:18px 16px;margin:18px 0;box-shadow:0 16px 40px var(--shadow-strong)}
+.install h2{color:var(--gold);font-size:17px;text-align:center;text-wrap:balance}
+.install p{font-size:12.5px;line-height:1.6;color:var(--cream-hi);margin-top:8px;text-align:center}
+.install .btn{background:linear-gradient(180deg,#f9e27a,#d4af37);color:#1a1200;box-shadow:0 10px 22px rgba(0,0,0,.3);margin-top:14px}
+.install ol{margin:12px 0 0;padding-left:20px;font-size:12.5px;line-height:1.7;color:var(--cream-hi)}
+.install .done{font-weight:800;color:var(--gold);text-align:center;font-size:13px}
+/* Programme 10 Ans + Règlement - AJOUT MARKAZ */
+.prog10{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
+.prog10 th{background:#0d3d26;color:#f9e27a;padding:10px 8px;text-align:left}
+.prog10 td{padding:9px 8px;border-bottom:1px solid #f0e0b0;vertical-align:top}
+.prog10 td:first-child{font-weight:700;color:#0d3d26;white-space:nowrap}
+.prog10 td:nth-child(2){font-weight:800;color:#0d3d26}
+.regle{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0e0b0;align-items:flex-start}
+.regle:last-child{border-bottom:none}
+.regle .num{width:30px;height:30px;border-radius:50%;background:#0d3d26;color:#f9e27a;display:grid;place-items:center;font-weight:800;flex-shrink:0;font-size:13px}
+.regle p{font-size:12.5px;line-height:1.6}
+.regle p b{display:block;color:#0d3d26}
+.conclusion{background:#fdf7d9;border:1.5px solid #d4af37;border-radius:14px;padding:14px;font-size:12.5px;line-height:1.6;margin-top:14px}
 </style>
 </head>
 <body>
-<nav><div class="brand"><i>م</i> MARKAZU-AS-SUNNATI</div><div class="links"><a href="#prog">Programmes</a><a href="#infos">Infos</a><a href="#insc" class="cta">Inscription</a></div></nav>
+<nav>
+<div class="brand"><i>م</i> MARKAZU-AS-SUNNATI</div>
+<div class="links">
+<a href="#prog">Programmes</a>
+<a href="#programme-10ans">Programme 10 Ans</a>
+<a href="#reglement">Règlement</a>
+<a href="#infos">Infos</a>
+<a href="#insc" class="cta">Inscription</a>
+</div>
+</nav>
 <div class="hero">
 <h1>MARKAZU-AS-SUNNATI<br><small>LITAHFIZI-ALQUR'AN</small></h1>
 <div class="motto"><div class="l"></div><b>DISCIPLINE • RIGUEUR • PROGRÈS</b><div class="l"></div></div>
 <div class="sub">Centre de Mémorisation du Saint Coran - Maradi quartier Ali dan Tsoho - Depuis 2022</div>
-<div class="badges"><span class="badge gold">MARADI • ALI DAN TSOHO • NIGER</span><span class="badge blue">INTERNAT & EXTERNAT</span></div>
+<div class="badges">
+<span class="badge gold">MARADI • ALI DAN TSOHO • NIGER</span>
+<span class="badge blue">INTERNAT & EXTERNAT</span>
+</div>
 </div>
 <div class="wrap">
 <div class="stats">
@@ -80,8 +230,12 @@ footer{text-align:center;padding:24px 14px;font-size:11px;color:#8a806a;backgrou
 <div class="stat"><span class="n">15</span><span class="l">HUFFAZ</span></div>
 <div class="stat"><span class="n">100%</span><span class="l">SUNNAH</span></div>
 </div>
-
-<!-- ICI JE REMETS TOUS TES PROGRAMMES -->
+<div class="install" id="installCarte" hidden>
+<h2>📲 INSTALLEZ L'APPLICATION DU CENTRE</h2>
+<p id="installTexte">Gardez le centre sur l'écran de votre téléphone. Elle s'ouvre comme une application, sans barre d'adresse.</p>
+<button class="btn" id="btnInstaller" type="button" hidden>📲 INSTALLER SUR MON TÉLÉPHONE</button>
+<ol id="installAide" hidden></ol>
+</div>
 <div class="card" id="prog">
 <h2>📚 NOS 8 PROGRAMMES DÉTAILLÉS</h2>
 <div class="hr"></div>
@@ -104,152 +258,29 @@ footer{text-align:center;padding:24px 14px;font-size:11px;color:#8a806a;backgrou
 </div>
 </div>
 
-<div class="card" id="infos">
-<h2>🕐 HORAIRES, TARIFS & OPTIONS</h2><div class="hr"></div>
-<h3>📅 Options d'inscription</h3>
-<table class="table">
-<tr><td class="k">Week-end</td><td>Samedi & Dimanche 8h30-16h30 - Externat 3 ans minimum</td></tr>
-<tr><td class="k">Vendredi Soir</td><td>Vendredi à partir de 14h30 - Révision & Hifz</td></tr>
-<tr><td class="k">Internat 7j/7</td><td>Hébergement, nourriture, suivi 24h - 7 à 14 ans</td></tr>
-<tr><td class="k">Vacances 3 mois</td><td>Juillet, Août, Septembre - Programme accéléré</td></tr>
-</table>
-<div class="price">
-<b>💰 TARIFS TRANSPARENTS:</b><br>
-<table class="table" style="color:#f9e27a">
-<tr><td class="k" style="color:#f9e27a">Inscription</td><td>2.000 FCFA sans tenue</td></tr>
-<tr><td class="k" style="color:#f9e27a">Externat</td><td>6.500 FCFA / mois - 3 ans minimum</td></tr>
-<tr><td class="k" style="color:#f9e27a">Internat</td><td>À discuter - Pension complète incluse</td></tr>
-<tr><td class="k" style="color:#f9e27a">Réduction</td><td>-10% pour 2 frères, -20% pour 3+</td></tr>
-</table>
-</div>
-<h3>🏫 Infrastructures</h3>
-<div class="grid2" style="margin-top:8px">
-<div class="why"><div class="ck">🚧</div><div><b>Construction en cours</b><br><span>Nouvelles salles en chantier</span></div></div>
-<div class="why"><div class="ck">✓</div><div><b>2 Salles opérationnelles</b><br><span>Actuellement 2 salles</span></div></div>
-<div class="why"><div class="ck">✓</div><div><b>Dortoirs internat</b><br><span>2 dortoirs 15 places</span></div></div>
-</div>
-</div>
-
-<div class="card">
-<h2>⭐ POURQUOI NOUS CHOISIR ?</h2><div class="hr"></div>
-<div class="grid2">
-<div class="why"><div class="ck">✓</div><div><b>Enseignants Huffaz</b><br><span>5 enseignants diplômés</span></div></div>
-<div class="why"><div class="ck">✓</div><div><b>Méthode Sunnah</b><br><span>Authentique, éprouvée</span></div></div>
-<div class="why"><div class="ck">✓</div><div><b>Suivi individuel</b><br><span>Carnet de suivi, appel hebdo</span></div></div>
-<div class="why"><div class="ck">✓</div><div><b>Tarbiya complète</b><br><span>Coran + Akhlak au quotidien</span></div></div>
-</div>
-</div>
-
-<div class="parents-box" id="parents">
-<h2>🤲 CHERS PARENTS - UN MESSAGE POUR VOUS</h2>
-<div class="hr" style="background:linear-gradient(90deg,transparent,#f9e27a,transparent)"></div>
-<div class="parents-alert">
-<strong>« Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne » - Prophète ﷺ (Bukhari)</strong><br><br>
-Confiez-nous vos enfants, nous leur offrons le Qur'an.
-</div>
-<div style="background:#f9e27a;color:#0d3d26;border-radius:14px;padding:14px;margin-top:14px;text-align:center">
-<b>🌟 RÉCOMPENSE DES PARENTS DU HAFIZ 🌟</b><br>
-<span style="font-size:11.5px">Au Jour de la Résurrection, les parents du Hafiz seront couronnés.</span>
-</div>
-</div>
-
-<div class="card">
-<h2>❓ FAQ</h2><div class="hr"></div>
-<div class="faq"><b>À partir de quel âge ?</b><br><small>5 ans minimum, 7 ans pour internat.</small></div>
-<div class="faq"><b>Filles acceptées ?</b><br><small>Oui, tous les niveaux.</small></div>
-<div class="faq"><b>Durée pour finir le Coran ?</b><br><small>Avec effort et dua, Allah facilite.</small></div>
-<div class="faq"><b>Visite possible ?</b><br><small>Samedi de 13h à 13h15 - Ali dan Tsoho Maradi. 91 22 46 15</small></div>
-</div>
-
-<div class="card" id="insc">
-<h2>📝 INSCRIPTION SÉCURISÉE</h2><div class="hr"></div>
-<form id="formInscription" novalidate>
-<input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off">
-<label>Nom complet du parent / tuteur *</label><input id="parent" required maxlength="50" placeholder="Ex: Moussa Abdoulaye">
-<div class="row"><div><label>Ville / Quartier *</label><input id="v" required maxlength="40" value="Maradi - Ali dan Tsoho"></div><div><label>Tél parent 1 *</label><input id="t" required type="tel" maxlength="15" placeholder="+227 91 22 46 15"></div></div>
-<label>Tél parent 2 (optionnel)</label><input id="t2" maxlength="15" placeholder="+227 99 64 16 33">
-<label>Nombre d'enfants *</label><select id="nb" required><option value="1 enfant">1 enfant</option><option value="2 enfants (-10%)">2 enfants (-10%)</option><option value="3+ enfants (-20%)">3+ enfants (-20%)</option></select>
-<div id="unEnfant">
-<label>Nom complet de l'enfant *</label><input id="n" required maxlength="50" placeholder="Abdoulaye Moussa">
-<div class="row"><div><label>Sexe *</label><select id="s" required><option value="">Choisir</option><option>Garçon</option><option>Fille</option></select></div><div><label>Âge *</label><input id="a" type="number" min="5" max="25" required placeholder="13"></div></div>
-<label>Niveau souhaité *</label><select id="lv" required><option value="">Choisir</option><option>Débutant complet</option><option>Alphabets acquis - Juz Amma</option><option>Déjà 1-5 Juz'</option><option>Avancé 13 à 21 ans - Itqan</option><option>Langue Arabe seulement</option><option>Internat intensif</option></select>
-</div>
-<div id="plusieursEnfants" style="display:none">
-<label>Noms, âges, sexes et niveaux *</label><textarea id="listeEnfants" rows="5" maxlength="500" placeholder="Ex: 1. Abdoulaye - 13 ans - Garçon"></textarea>
-</div>
-<label>Option d'inscription *</label><select id="opt" required><option value="">Choisir</option><option>Externat Week-end (Sam-Dim)</option><option>Vendredi à partir de 14h30</option><option>Internat complet 7j/7</option><option>Vacances 3 mois</option><option>Mixte</option></select>
-<label>Message</label><textarea id="msg" rows="2" maxlength="300"></textarea>
-<button class="btn" id="btnSubmit" type="submit">📲 ENVOYER DOSSIER VIA WHATSAPP</button>
-<p id="msgSecurite" style="font-size:11px;color:#b91c1c;text-align:center;margin-top:10px;font-weight:700"></p>
-</form>
-</div>
-
-<div class="card">
-<h2>📍 LOCALISATION & CONTACT</h2><div class="hr"></div>
-<table class="table">
-<tr><td class="k">📍 Adresse</td><td><b>Maradi quartier Ali dan Tsoho - Niger</b></td></tr>
-<tr><td class="k">📞 Direction</td><td>91 22 46 15 / 99 64 16 33</td></tr>
-<tr><td class="k">🕐 Visites</td><td>Samedi de 13h à 13h15</td></tr>
-</table>
-</div>
-</div>
-<a class="wa" href="https://wa.me/22791224615" target="_blank">💬</a>
-<footer><b>MARKAZU-AS-SUNNATI LITAHFIZI-ALQUR'AN</b><br>© 2026 Fait pour Allah - Sécurisé</footer>
-
-<script>
-let startTime = Date.now();
-function clean(str){ return str.replace(/[<>\/\\$;{}=`]/g, '').trim(); }
-function toggleEnfants(){
-  var nb=document.getElementById('nb').value;
-  var un=document.getElementById('unEnfant');
-  var plusieurs=document.getElementById('plusieursEnfants');
-  var liste=document.getElementById('listeEnfants');
-  if(nb.includes('1 enfant')){
-    un.style.display='block'; plusieurs.style.display='none'; liste.required=false;
-  } else {
-    un.style.display='none'; plusieurs.style.display='block'; liste.required=true;
-  }
-}
-document.getElementById('nb').addEventListener('change', toggleEnfants);
-document.getElementById('formInscription').addEventListener('submit', function(e){
-  e.preventDefault();
-  const msgSec = document.getElementById('msgSecurite');
-  msgSec.innerText = "";
-  if(document.querySelector('[name="website"]').value !== ""){ return; }
-  if(Date.now() - startTime < 3000){ msgSec.innerText = "Remplis calmement akhi..."; return; }
-  let tries = parseInt(localStorage.getItem('markaz_tries')||'0');
-  let last = parseInt(localStorage.getItem('markaz_last')||'0');
-  if(tries >= 3 && Date.now() - last < 600000){ msgSec.innerText = "Trop d'envois. Attends 10 min in sha Allah."; return; }
-  let parent = clean(document.getElementById('parent').value);
-  let v = clean(document.getElementById('v').value);
-  let t = clean(document.getElementById('t').value);
-  let t2 = clean(document.getElementById('t2').value);
-  let nb = clean(document.getElementById('nb').value);
-  let opt = clean(document.getElementById('opt').value);
-  let message = clean(document.getElementById('msg').value);
-  if(!parent || !v || !t || !opt){ msgSec.innerText="Remplis les champs *"; return; }
-  let details = "";
-  if(nb.includes('1 enfant')){
-    let nn = clean(document.getElementById('n').value);
-    let ss = clean(document.getElementById('s').value);
-    let aa = clean(document.getElementById('a').value);
-    let lvl = clean(document.getElementById('lv').value);
-    if(!nn || !ss || !aa || !lvl){ msgSec.innerText="Infos de l'enfant incomplètes"; return; }
-    details = `Enfant: ${nn}\nSexe: ${ss}\nAge: ${aa}\nNiveau: ${lvl}`;
-  } else {
-    let liste = clean(document.getElementById('listeEnfants').value);
-    if(!liste){ msgSec.innerText="Remplis la liste des enfants"; return; }
-    details = `Liste:\n${liste}`;
-  }
-  let full = `INSCRIPTION MARKAZU-AS-SUNNATI\n\nParent: ${parent}\nQuartier: ${v}\nTel1: ${t}\nTel2: ${t2}\nNombre: ${nb}\n${details}\nOption: ${opt}\nMessage: ${message}`;
-  if(full.length > 1000){ msgSec.innerText="Message trop long."; return; }
-  let btn = document.getElementById('btnSubmit');
-  btn.disabled = true; btn.innerText = "⏳ Envoi sécurisé...";
-  localStorage.setItem('markaz_tries', tries+1);
-  localStorage.setItem('markaz_last', Date.now());
-  window.location.href = "https://wa.me/22791224615?text="+encodeURIComponent(full);
-  setTimeout(()=>{ btn.disabled=false; btn.innerText="📲 ENVOYER DOSSIER VIA WHATSAPP"; }, 4000);
-});
-</script>
-</body>
-  </html>
+<!-- PROGRAMME 10 ANS - INTEGRE -->
+<div class="card" id="programme-10ans">
+<h2>📖 PROGRAMME DE MÉMORISATION - 10 ANS</h2>
+<div class="hr"></div>
+<p style="text-align:center;font-size:12px;color:#6b6250">Parcours Complet • 10 Ans • 30 Juz • 604 Pages<br>Période Scolaire 9 mois : Samedi - Dimanche | Période Vacances 3 mois : Samedi - Mercredi</p>
+<table class="prog10">
+<tr><th>ANNÉE</th><th>JUZ</th><th>CONTENU</th></tr>
+<tr><td>1ère Année</td><td>Juz 30</td><td>An-Naba (78) à An-Nas (114)</td></tr>
+<tr><td>2ème Année</td><td>Juz 29</td><td>Al-Mulk (67) à Al-Mursalat (77)</td></tr>
+<tr><td>2ème Année</td><td>Juz 28</td><td>Al-Mujadila (58) à At-Tahrim (66)</td></tr>
+<tr><td>3ème Année</td><td>Juz 27</td><td>Ad-Dhariyat (51:31) à Al-Hadid (57)</td></tr>
+<tr><td>3ème Année</td><td>Juz 26</td><td>Al-Ahqaf (46) à Ad-Dhariyat (51:30)</td></tr>
+<tr><td>3ème Année</td><td>Juz 25</td><td>Fussilat (41:47) à Al-Jathiya (45)</td></tr>
+<tr><td>4ème Année</td><td>Juz 24</td><td>Az-Zumar (39:32) à Fussilat (41:46)</td></tr>
+<tr><td>4ème Année</td><td>Juz 23</td><td>Ya-Sin (36:28) à Az-Zumar (39:31)</td></tr>
+<tr><td>4ème Année</td><td>Juz 22</td><td>Al-Ahzab (33:31) à Ya-Sin (36:27)</td></tr>
+<tr><td>5ème Année</td><td>Juz 21</td><td>Al-Ankabut (29:46) à Al-Ahzab (33:30)</td></tr>
+<tr><td>5ème Année</td><td>Juz 20</td><td>An-Naml (27:56) à Al-Ankabut (29:45)</td></tr>
+<tr><td>5ème Année</td><td>Juz 19</td><td>Al-Furqan (25:21) à An-Naml (27:55)</td></tr>
+<tr><td>6ème Année</td><td>Juz 18</td><td>Al-Mu'minun (23) à Al-Furqan (25:20)</td></tr>
+<tr><td>6ème Année</td><td>Juz 17</td><td>Al-Anbiya (21) à Al-Hajj (22)</td></tr>
+<tr><td>6ème Année</td><td>Juz 16</td><td>Al-Kahf (18:75) à Ta-Ha (20)</td></tr>
+<tr><td>7ème Année</td><td>Juz 15</td><td>Al-Isra (17) à Al-Kahf (18:74)</td></tr>
+<tr><td>7ème Année</td><td>Juz 14</td><td>Al-Hijr (15) à An-Nahl (16)</td></tr>
+<tr><td>7ème Année</td><td>Juz 13</td><td>Yusuf (12:53) à Al-Hijr (15:1)</td></tr>
+<tr><td>8ème Année</td><td>Juz 
